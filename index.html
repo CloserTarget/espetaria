@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio Digital - Espetaria Sabor Grill</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ultra&display=swap" rel="stylesheet">
+
+    <head>
+    </head>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+            /* Branco */
+            margin: 0;
+            padding: 20px;
+            background: image-set(url(img/espetaria-Photoroom.png)) no-repeat center center fixed;
+            ;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-size: cover;
+        }
+
+        .logo {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 33px;
+        }
+
+        .logo img {
+            display: flex;
+            justify-content: left;
+            align-items: left;
+            width: 40px;
+
+        }
+
+        h1 {
+            font-size: 20px;
+            color: #ba4e23;
+            font-family: 'Ultra', serif;
+        }
+
+        .product {
+            display: flex;
+            /* coloca lado a lado */
+            align-items: center;
+            /* centraliza verticalmente */
+            background-color: rgba(55, 55, 55, 0.7);
+            border: 1px solid #555555;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+
+        }
+
+        .product img {
+            width: 120px;
+            height: auto;
+            border-radius: 8px;
+            margin-right: 15px;
+            /* espaço entre img e infos */
+            flex-shrink: 0;
+            /* evita que a imagem diminua */
+        }
+
+        .product h2,
+        .product button {
+            margin: 50px 0;
+        }
+
+        .product p {
+            margin: 10px 0;
+            padding: 5px;
+        }
+
+        .product h2 {
+            font-size: 18px;
+        }
+
+        .product p {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .product button {
+            background-color: #ff7f00;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            align-self: flex-start;
+            /* mantém botão alinhado à esquerda */
+        }
+
+        .product button:hover {
+            background-color: #e66a00;
+            /* Laranja mais escuro */
+        }
+
+        #cart {
+            background-color: #222222;
+            /* Preto mais claro */
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        #cart-items {
+            list-style: none;
+            padding: 0;
+        }
+
+        #cart-items li {
+            background-color: #333333;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        input {
+            width: 93%;
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #333333;
+            color: #ffffff;
+            border: 1px solid #555555;
+            border-radius: 5px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #333333;
+            color: #ffffff;
+            border: 1px solid #555555;
+            border-radius: 5px;
+        }
+
+        button[type="submit"] {
+            background-color: #ff7f00;
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #e66a00;
+        }
+
+
+
+
+        .remove-btn {
+            background-color: #ba4e23;
+            color: white;
+            border: none;
+            padding: 2px 6px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/espetoCarne.png" alt="">
+            <h1>Espetinho do Rei</h1>
+        </div>
+    </header>
+
+
+    <div id="products">
+        <!-- Produtos de exemplo para uma espetaria/churrascaria -->
+        <div class="product">
+            <img src="img/espeto carne.png" alt="Espeto de Frango">
+            <h2>Espeto de Carne</h2>
+            <p>R$ 15,00</p>
+            <button onclick="addToCart('Espeto de Frango', 15)">Adicionar</button>
+        </div>
+        <div class="product">
+            <img src="https://source.unsplash.com/random/300x200/?beef+skewer" alt="Espeto de Carne Bovina">
+            <h2>Espeto Carne Bovina</h2>
+            <p>R$ 25,00</p>
+            <button onclick="addToCart('Espeto de Carne Bovina', 25)">Adicionar</button>
+        </div>
+        <div class="product">
+            <img src="https://source.unsplash.com/random/300x200/?sausage+skewer" alt="Espeto de Linguiça">
+            <h2>Espeto de Linguiça</h2>
+            <p>R$ 18,00</p>
+            <button onclick="addToCart('Espeto de Linguiça', 18)">Adicionar</button>
+        </div>
+        <div class="product">
+            <img src="https://source.unsplash.com/random/300x200/?french+fries" alt="Porção de Batata Frita">
+            <h2>Porção de Batata Frita</h2>
+            <p>R$ 12,00</p>
+            <button onclick="addToCart('Porção de Batata Frita', 12)">Adicionar</button>
+        </div>
+        <div class="product">
+            <img src="https://source.unsplash.com/random/300x200/?beer+can" alt="Cerveja Gelada (Lata)">
+            <h2>Cerveja Gelada (Lata)</h2>
+            <p>R$ 8,00</p>
+            <button onclick="addToCart('Cerveja Gelada (Lata)', 8)">Adicionar</button>
+        </div>
+        <!-- Adicione mais produtos conforme necessário -->
+    </div>
+
+    <div id="cart">
+        <h2>Carrinho de Compras</h2>
+        <ul id="cart-items"></ul>
+        <p id="total">Total: R$ 0,00</p>
+
+        <form id="order-form">
+            <input type="text" id="name" placeholder="Seu Nome" required>
+            <input type="tel" id="phone" placeholder="Seu Telefone" required>
+            <input type="text" id="address" placeholder="Endereço de Entrega Completo" required>
+            <select id="payment" required>
+                <option value="">Forma de Pagamento</option>
+                <option value="Débito">Débito</option>
+                <option value="Crédito">Crédito</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Pix">Pix</option>
+            </select>
+            <button type="submit">Enviar Pedido via WhatsApp</button>
+        </form>
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(item, price) {
+            cart.push({ item, price });
+            total += price;
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = '';
+            cart.forEach((product, index) => {
+                const li = document.createElement('li');
+                li.textContent = `${product.item} - R$ ${product.price.toFixed(2)}`;
+                const removeBtn = document.createElement('button');
+                removeBtn.classList.add('remove-btn');
+                removeBtn.textContent = 'X';
+                removeBtn.onclick = () => removeFromCart(index);
+                li.appendChild(removeBtn);
+                cartItems.appendChild(li);
+            });
+            document.getElementById('total').textContent = `Total: R$ ${total.toFixed(2)}`;
+        }
+
+        function removeFromCart(index) {
+            total -= cart[index].price;
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        document.getElementById('order-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const payment = document.getElementById('payment').value;
+
+            if (cart.length === 0) {
+                alert('Adicione itens ao carrinho antes de enviar!');
+                return;
+            }
+
+            let orderDetails = 'Pedido:\n';
+            cart.forEach(product => {
+                orderDetails += `- ${product.item}: R$ ${product.price.toFixed(2)}\n`;
+            });
+            orderDetails += `Total: R$ ${total.toFixed(2)}\n\n`;
+            orderDetails += `Nome: ${name}\n`;
+            orderDetails += `Telefone: ${phone}\n`;
+            orderDetails += `Endereço: ${address}\n`;
+            orderDetails += `Pagamento: ${payment}\n`;
+
+            const whatsappNumber = '5511994116238'; // Substitua pelo número do WhatsApp da espetaria (com código do país, sem + ou espaços)
+            const encodedMessage = encodeURIComponent(orderDetails);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            window.location.href = whatsappUrl; 
+        });
+    </script>
+</body>
+
+</html>
